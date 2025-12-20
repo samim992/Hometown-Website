@@ -38,10 +38,13 @@ body{
     margin-bottom: 50px;
     text-align: left;
     display: flex;
+    margin-right: 15px;
 }
 /*------------------------------------------------------Places-------------------------------------------------------------------*/
+
 #places{
     background-color: #CC561E;
+    padding-top: 1rem;
 }
 .place-pic{
     height: 150px;
@@ -55,10 +58,15 @@ body{
 }
 .place-box{
     padding: 20px;
-    height: 300px;
-    width: 300px;
+    max-height: 350px;
+    max-width: 300px;
     background-color: #c85018;
     border-radius: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    padding-bottom: 0.5rem;
+    justify-content: center;
+    gap: 0.5rem;
 }
 .place-box p{
     font-size: 19px;
@@ -70,11 +78,15 @@ body{
     min-height: 280px;
     width: 100%;
     justify-content: space-around;
+    gap: 1rem;
     margin-top: 30px;
     flex-wrap: wrap;
 }
 #second-row{
     margin-top: 80px;
+}
+#eco-park{
+    margin-bottom: 5px;
 }
 /*----------------------------------------------------------Personalities--------------------------------------------------------*/
 .personalities{
@@ -152,6 +164,9 @@ span{
     transition: transform 0.3s ease;
     transform-origin: bottom;
 }
+.festival{
+    max-height: 100%;
+}
 .fest{
     min-height: 350px;
     width: 100%;
@@ -162,15 +177,19 @@ span{
     justify-content: center;
     align-items: center;
     margin-bottom: 10px;
-    opacity: 0.9;
     border-radius: 15px;
+    padding-bottom: 5px;
     flex-wrap: wrap;
+    box-sizing: border-box;
     overflow: hidden;
 }
 .fest h1{
     color: white;
     justify-content: center;
     font-size: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 .fest p{
     color: white;
@@ -178,6 +197,7 @@ span{
     font-size: 0px;
     padding: 5px;
     padding-bottom: 10px;
+    border-radius: 15px;
 }
 .fest:hover{
     height: 500px;
@@ -189,9 +209,18 @@ span{
 }
 .fest:hover p{
     opacity: 1;
-    font-size: 2rem;
+    font-size: 1.5rem;
     text-shadow: 0 0 1px black;
+    background: rgba(0, 0, 0, 0.5);
+    min-height: 100%;
+    min-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    flex-wrap: wrap;
 }
+/*-----------------------------------------------------------Foods---------------------------------------------------------------*/
 #shorshe-ilish{
     background-image: url(images/Shorshe-Ilish.webp);
 }
@@ -217,7 +246,6 @@ span{
 #mishti-doi{
     background-image: url(images/mishti-dahi.webp);
 }
-/*-----------------------------------------------------------Foods---------------------------------------------------------------*/
 .food{
     height: 350px;
     width: 350px;
@@ -260,6 +288,13 @@ span{
 }
 .food:hover p{
     opacity: 1;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.5);
+    min-height: 100%;
+    min-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     font-size: 20px;
 }
 /*------------------------------------------------------------Footer-------------------------------------------------------------*/
