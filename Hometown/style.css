@@ -1,6 +1,8 @@
 *{
     margin: 0;
     padding: 0;
+    scroll-behavior: smooth;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 body{
     background-color: wheat;
@@ -12,25 +14,27 @@ body{
     background-image: url("images/howrahbridge.jpg");
     background-repeat: no-repeat;
     background-size: cover;        
-    background-position: center;   
-    height: 478px;
+    background-position: bottom;   
+    height: clamp(30vh,45vh,50vh);
     width: 100%;
     text-align: center;
     margin-bottom: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 #title{
     background-color: wheat;
     color: rgb(116, 97, 73);
     display: inline-block;
     border-radius: 5px;
-    padding: 8px 15px;
-    margin-top: 30vh;
+    padding: 0.5rem 1rem;
 }
 .description{
     min-height: 150px;
-    max-width: 800px;
+    width: 65vw;
     font-weight: 600;
-    padding: 40px 60px 10px 40px;
+    padding: 1rem 1.5rem;
     margin-left: 40px;
     border-left: 5px solid rgb(116, 97, 73);
     background-color: rgb(255, 223, 164);
@@ -39,12 +43,27 @@ body{
     text-align: left;
     display: flex;
     margin-right: 15px;
+    display: flex;
+    flex-wrap:wrap;
+}
+.description p{
+    flex-grow: 1;
+    flex-basis: 200;
+    flex-wrap: nowrap;
+}
+.description p:first-child{
+    margin-bottom: 0.5rem;
 }
 /*------------------------------------------------------Places-------------------------------------------------------------------*/
 
 #places{
-    background-color: #CC561E;
+    background-color: #c85018;
     padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
 }
 .place-pic{
     height: 150px;
@@ -53,80 +72,69 @@ body{
 }
 #place-container{
     display: flex;
-    flex-direction: column;
-    min-height: 800px;
+    min-height: auto;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: space-around;
+
 }
 .place-box{
-    padding: 20px;
-    max-height: 350px;
+    padding: 1rem;
+    min-height: 300px;
     max-width: 300px;
-    background-color: #c85018;
+    background-color: #CC561E;
     border-radius: 15px;
     display: flex;
     flex-wrap: wrap;
     padding-bottom: 0.5rem;
     justify-content: center;
-    gap: 0.5rem;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+    
 }
 .place-box p{
-    font-size: 19px;
-    font-weight: 500;
-}
-#first-row, #second-row{
-    display: flex;
-    flex-direction: row;
-    min-height: 280px;
-    width: 100%;
-    justify-content: space-around;
-    gap: 1rem;
-    margin-top: 30px;
-    flex-wrap: wrap;
-}
-#second-row{
-    margin-top: 80px;
-}
-#eco-park{
-    margin-bottom: 5px;
+    font-size: 1.2rem;
+    font-weight: 400;
 }
 /*----------------------------------------------------------Personalities--------------------------------------------------------*/
 .personalities{
-    display: flex;
-    flex-direction: column;
-    margin: 20px;
+  display: flex;
+  flex-direction: column;
+  margin: clamp(1rem, 3vw, 2rem);
 }
-.left img, .right img{
-    height: 200px;
-    width: 200px;
-    border-radius: 5px;
-}
-.left, .right{
-    display: flex;
-    margin: 20px 50px 20px 50px;
-    border-bottom: 4px solid #CC561E;
-    padding-bottom: 20px;
-    flex-wrap: wrap;
-}
-.left p{
-    text-align: left;
-    width: 500px;
-    margin-left: 25px;
-    font-size: 20px;
-    padding-top: 25px;
-}
-.right p{
-    text-align: left;
-    width: 500px;
-    margin-right: 25px;
-    font-size: 20px;
-    padding-top: 25px;
-    
-}
+.left,
 .right{
-    justify-content: end;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin: clamp(1rem, 3vw, 2rem);
+  border-bottom: 0.25rem solid #CC561E;
+  padding-bottom: clamp(1rem, 3vw, 1.5rem);
+  flex-wrap: nowrap;
+}
+
+.right{
+  justify-content: flex-end;
+}
+.left img,
+.right img{
+  width: clamp(150px, 20vw, 200px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 0.4rem;
+  flex-shrink: 0;
+}
+.left p,
+.right p{
+  max-width: 35rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: left;
 }
 span{
-    font-weight: 800;
+  font-weight: 800;
 }
+
+
 /*----------------------------------------------------------Festivals------------------------------------------------------------*/
 .festivals{
     display: flex;
@@ -182,6 +190,7 @@ span{
     flex-wrap: wrap;
     box-sizing: border-box;
     overflow: hidden;
+    flex-direction: column;
 }
 .fest h1{
     color: white;
@@ -247,18 +256,19 @@ span{
     background-image: url(images/mishti-dahi.webp);
 }
 .food{
-    height: 350px;
+    aspect-ratio: 1/1;
     width: 350px;
     display: flex;
     background-repeat: no-repeat;
     background-size: cover;
     background-position: top center;
     flex: 0 0 auto;
-    border-radius: 15px;
+    border-radius: 1rem;
     color: white;
     justify-content: center;
     align-items: center;
     text-shadow: 0 0 1px black;
+    position: relative;
 }
 #foods{
     display: flex;
@@ -268,15 +278,25 @@ span{
     min-width: 100%;
     /*scrollbar-width: none;*/
     background: rgb(255, 221, 158);
-    padding:20px 0px;
+    padding:1.5rem 0.5rem 1.5rem 0.3rem;
     scrollbar-width: thin;
     scrollbar-color:  rgb(255, 203, 106) rgb(255, 221, 158);
+    box-sizing: border-box;
 }
 #food-title{
     margin: 20px 0;
 }
 .food h2{
     font-size: 30px;
+    background-color: rgba(0, 0, 0, 0.5);
+    width: 100%;
+    padding: 1.5rem;
+    position: absolute;
+    border-radius: 0px 0px 1rem 1rem;
+    bottom: 0px;
+    height: 30%;
+    box-sizing: border-box;
+
 }
 .food p{
     font-size: 0px;
